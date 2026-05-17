@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOCTUNE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+:root{
+--bg:#140b07;
+--primary:#ff7b00;
+--secondary:#ff3d81;
+--card:rgba(255,255,255,.06);
+--border:rgba(255,255,255,.08);
+--text:#fff;
+--sub:#9ca3af;
+}
+
+body{
+background:var(--bg);
+color:white;
+overflow-x:hidden;
+min-height:100vh;
+}
+
+/* BACKGROUND */
+
+.bg-grid{
+position:fixed;
+inset:0;
+background-image:
+linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+background-size:40px 40px;
+z-index:-3;
+}
+
+.glow{
+position:fixed;
+width:450px;
+height:450px;
+border-radius:50%;
+filter:blur(120px);
+opacity:.4;
+z-index:-2;
+animation:float 8s ease-in-out infinite alternate;
+}
+
+.one{
+background:var(--primary);
+top:-120px;
+left:-120px;
+}
+
+.two{
+background:var(--secondary);
+bottom:-120px;
+right:-120px;
+}
+
+@keyframes float{
+100%{
+transform:translateY(40px) translateX(30px);
+}
+}
+
+/* INTRO */
+
+.intro{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:var(--bg);
+z-index:999;
+transition:1s;
+}
+
+.intro.hide{
+opacity:0;
+pointer-events:none;
+}
+
+.logo{
+font-size:7rem;
+font-weight:800;
+letter-spacing:-6px;
+background:linear-gradient(to right,#fff,#ffd4b0);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.logo span{
+background:linear-gradient(to right,var(--primary),var(--secondary));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.tag{
+margin-top:14px;
+color:var(--sub);
+font-size:1.05rem;
+}
+
+.enter-btn{
+margin-top:40px;
+padding:18px 38px;
+border:none;
+border-radius:18px;
+background:linear-gradient(to right,var(--primary),var(--secondary));
+color:white;
+font-size:1rem;
+font-weight:700;
+cursor:pointer;
+transition:.3s;
+}
+
+.enter-btn:hover{
+transform:translateY(-4px) scale(1.03);
+}
+
+/* APP */
+
+.app{
+display:grid;
+grid-template-columns:1.1fr 1fr .8fr;
+gap:24px;
+padding:24px;
+min-height:100vh;
+}
+
+/* GLASS */
+
+.glass{
+background:rgba(255,255,255,.05);
+border:1px solid var(--border);
+backdrop-filter:blur(22px);
+border-radius:34px;
+}
+
+/* LEFT */
+
+.left{
+padding:30px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.album-wrap{
+position:relative;
+width:360px;
+height:360px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.ring{
+position:absolute;
+width:420px;
+height:420px;
+border-radius:50%;
+border:2px solid rgba(255,255,255,.08);
+animation:spin 14s linear infinite;
+}
+
+.album{
+width:320px;
+height:320px;
+border-radius:28px;
+background-size:cover;
+background-position:center;
+animation:spin 16s linear infinite;
+box-shadow:0 20px 60px rgba(0,0,0,.45);
+transition:.4s;
+}
+
+.album:hover{
+transform:scale(1.03);
+}
+
+@keyframes spin{
+100%{
+transform:rotate(360deg);
+}
+}
+
+/* EQUALIZER */
+
+.equalizer{
+margin-top:50px;
+display:flex;
+gap:8px;
+align-items:flex-end;
+height:80px;
+}
+
+.bar{
+width:10px;
+border-radius:20px;
+background:linear-gradient(to top,var(--primary),var(--secondary));
+animation:bounce 1s infinite ease-in-out;
+}
+
+.bar:nth-child(2){animation-delay:.2s}
+.bar:nth-child(3){animation-delay:.4s}
+.bar:nth-child(4){animation-delay:.1s}
+.bar:nth-child(5){animation-delay:.5s}
+.bar:nth-child(6){animation-delay:.3s}
+
+@keyframes bounce{
+0%,100%{
+height:20px;
+}
+50%{
+height:75px;
+}
+}
+
+/* CENTER */
+
+.center{
+padding:36px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.brand{
+font-size:2.2rem;
+font-weight:800;
+letter-spacing:-2px;
+}
+
+.brand span{
+color:var(--secondary);
+}
+
+.theme{
+font-size:.95rem;
+font-weight:600;
+color:#fca5a5;
+}
+
+.song-info{
+margin-top:50px;
+}
+
+.song-name{
+font-size:4rem;
+font-weight:800;
+line-height:1;
+}
+
+.artist{
+margin-top:16px;
+font-size:1.2rem;
+color:var(--sub);
+}
+
+.desc{
+margin-top:28px;
+line-height:1.8;
+color:#d1d5db;
+}
+
+/* PROGRESS */
+
+.progress-wrap{
+margin-top:50px;
+}
+
+.progress-bar{
+height:8px;
+background:rgba(255,255,255,.08);
+border-radius:20px;
+overflow:hidden;
+}
+
+.progress{
+width:35%;
+height:100%;
+background:linear-gradient(to right,var(--primary),var(--secondary));
+}
+
+.time{
+margin-top:12px;
+display:flex;
+justify-content:space-between;
+color:var(--sub);
+font-size:.95rem;
+}
+
+/* CONTROLS */
+
+.controls{
+margin-top:50px;
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+}
+
+.control-btn{
+width:68px;
+height:68px;
+border:none;
+border-radius:22px;
+background:rgba(255,255,255,.05);
+border:1px solid var(--border);
+color:white;
+font-size:1.2rem;
+cursor:pointer;
+transition:.3s;
+}
+
+.control-btn.main{
+background:linear-gradient(to right,var(--primary),var(--secondary));
+font-size:1.4rem;
+}
+
+.control-btn:hover{
+transform:translateY(-4px);
+}
+
+/* RIGHT */
+
+.right{
+padding:24px;
+overflow:auto;
+}
+
+.playlist-title{
+font-size:1.5rem;
+font-weight:700;
+margin-bottom:24px;
+}
+
+.song-card{
+padding:18px;
+border-radius:22px;
+background:rgba(255,255,255,.04);
+border:1px solid transparent;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:14px;
+margin-bottom:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+.song-card:hover{
+transform:translateX(6px);
+border-color:rgba(255,255,255,.15);
+}
+
+.song-card.active{
+background:rgba(255,255,255,.08);
+border-color:rgba(255,255,255,.18);
+}
+
+.song-left{
+display:flex;
+gap:14px;
+align-items:center;
+}
+
+.song-cover{
+width:58px;
+height:58px;
+border-radius:16px;
+background-size:cover;
+background-position:center;
+}
+
+.song-meta h4{
+margin-bottom:6px;
+}
+
+.song-meta p{
+font-size:.9rem;
+color:var(--sub);
+}
+
+.song-time{
+font-size:.9rem;
+color:var(--sub);
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+.app{
+grid-template-columns:1fr;
+}
+
+.album-wrap{
+width:280px;
+height:280px;
+}
+
+.album{
+width:260px;
+height:260px;
+}
+
+.ring{
+width:320px;
+height:320px;
+}
+
+.song-name{
+font-size:2.8rem;
+}
+
+}
+
+@media(max-width:600px){
+
+.logo{
+font-size:4rem;
+}
+
+.song-name{
+font-size:2rem;
+}
+
+.controls{
+justify-content:center;
+}
+
+.topbar{
+flex-direction:column;
+align-items:flex-start;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<!-- INTRO -->
+
+<div class="intro" id="intro">
+
+<div class="logo">
+NOC<span>TUNE</span>
+</div>
+
+<div class="tag">
+music feels different at 2am.
+</div>
+
+<button class="enter-btn" onclick="enterApp()">
+Enter
+</button>
+
+</div>
+
+<!-- APP -->
+
+<div class="app">
+
+<!-- LEFT -->
+
+<div class="left glass">
+
+<div class="album-wrap">
+
+<div class="ring"></div>
+
+<div class="album" id="album"
+style="background-image:url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop')">
+</div>
+
+</div>
+
+<div class="equalizer">
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+</div>
+
+</div>
+
+<!-- CENTER -->
+
+<div class="center glass">
+
+<div>
+
+<div class="topbar">
+
+<div class="brand">
+NOC<span>TUNE</span>
+</div>
+
+<div class="theme">
+sunset mode
+</div>
+
+</div>
+
+<div class="song-info">
+
+<div class="song-name" id="songName">
+Afterglow
+</div>
+
+<div class="artist" id="artist">
+Aether • Nightdrive Album
+</div>
+
+<div class="desc">
+An immersive futuristic music experience inspired by neon nights, cinematic soundscapes and late-night drives.
+</div>
+
+</div>
+
+<div class="progress-wrap">
+
+<div class="progress-bar">
+<div class="progress"></div>
+</div>
+
+<div class="time">
+<span>1:24</span>
+<span>3:58</span>
+</div>
+
+</div>
+
+<div class="controls">
+
+<button class="control-btn">⏮</button>
+
+<button class="control-btn main" id="playBtn">
+▶
+</button>
+
+<button class="control-btn">⏭</button>
+
+<button class="control-btn">♡</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="right glass">
+
+<div class="playlist-title">
+Playlist
+</div>
+
+<!-- SONGS -->
+
+<div class="song-card active"
+onclick="changeSong(
+'Afterglow',
+'Aether • Nightdrive Album',
+'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop',
+this
+)">
+
+<div class="song-left">
+
+<div class="song-cover"
+style="background-image:url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop')">
+</div>
+
+<div class="song-meta">
+<h4>Afterglow</h4>
+<p>Aether</p>
+</div>
+
+</div>
+
+<div class="song-time">
+3:58
+</div>
+
+</div>
+
+<div class="song-card"
+onclick="changeSong(
+'Nebula',
+'Nyx • Synthwave Dreams',
+'https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=1200&auto=format&fit=crop',
+this
+)">
+
+<div class="song-left">
+
+<div class="song-cover"
+style="background-image:url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=1200&auto=format&fit=crop')">
+</div>
+
+<div class="song-meta">
+<h4>Nebula</h4>
+<p>Nyx</p>
+</div>
+
+</div>
+
+<div class="song-time">
+4:12
+</div>
+
+</div>
+
+<div class="song-card"
+onclick="changeSong(
+'Static Love',
+'Luna • Midnight Echoes',
+'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&w=1200&auto=format&fit=crop',
+this
+)">
+
+<div class="song-left">
+
+<div class="song-cover"
+style="background-image:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&w=1200&auto=format&fit=crop')">
+</div>
+
+<div class="song-meta">
+<h4>Static Love</h4>
+<p>Luna</p>
+</div>
+
+</div>
+
+<div class="song-time">
+2:49
+</div>
+
+</div>
+
+<div class="song-card"
+onclick="changeSong(
+'Neon Rain',
+'Orbit • Skyline Tapes',
+'https://images.unsplash.com/photo-1496293455970-f8581aae0e3b?q=80&w=1200&auto=format&fit=crop',
+this
+)">
+
+<div class="song-left">
+
+<div class="song-cover"
+style="background-image:url('https://images.unsplash.com/photo-1496293455970-f8581aae0e3b?q=80&w=1200&auto=format&fit=crop')">
+</div>
+
+<div class="song-meta">
+<h4>Neon Rain</h4>
+<p>Orbit</p>
+</div>
+
+</div>
+
+<div class="song-time">
+5:02
+</div>
+
+</div>
+
+<div class="song-card"
+onclick="changeSong(
+'Fading Lights',
+'Nova • Aurora Nights',
+'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop',
+this
+)">
+
+<div class="song-left">
+
+<div class="song-cover"
+style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop')">
+</div>
+
+<div class="song-meta">
+<h4>Fading Lights</h4>
+<p>Nova</p>
+</div>
+
+</div>
+
+<div class="song-time">
+4:21
+</div>
+
+</div>
+
+<div class="song-card"
+onclick="changeSong(
+'Parallel Hearts',
+'Sora • Digital Dreams',
+'https://images.unsplash.com/photo-1499364615650-ec38552f4f34?q=80&w=1200&auto=format&fit=crop',
+this
+)">
+
+<div class="song-left">
+
+<div class="song-cover"
+style="background-image:url('https://images.unsplash.com/photo-1499364615650-ec38552f4f34?q=80&w=1200&auto=format&fit=crop')">
+</div>
+
+<div class="song-meta">
+<h4>Parallel Hearts</h4>
+<p>Sora</p>
+</div>
+
+</div>
+
+<div class="song-time">
+3:44
+</div>
+
+</div>
+
+<div class="song-card"
+onclick="changeSong(
+'Velvet Skyline',
+'Zenith • After Hours',
+'https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1200&auto=format&fit=crop',
+this
+)">
+
+<div class="song-left">
+
+<div class="song-cover"
+style="background-image:url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1200&auto=format&fit=crop')">
+</div>
+
+<div class="song-meta">
+<h4>Velvet Skyline</h4>
+<p>Zenith</p>
+</div>
+
+</div>
+
+<div class="song-time">
+5:10
+</div>
+
+</div>
+
+<div class="song-card"
+onclick="changeSong(
+'Lost Frequencies',
+'Astra • Moonwave',
+'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1200&auto=format&fit=crop',
+this
+)">
+
+<div class="song-left">
+
+<div class="song-cover"
+style="background-image:url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1200&auto=format&fit=crop')">
+</div>
+
+<div class="song-meta">
+<h4>Lost Frequencies</h4>
+<p>Astra</p>
+</div>
+
+</div>
+
+<div class="song-time">
+4:48
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function enterApp(){
+document.getElementById("intro").classList.add("hide");
+}
+
+function changeSong(name,artist,image,element){
+
+document.getElementById("songName").innerText=name;
+document.getElementById("artist").innerText=artist;
+
+document.getElementById("album").style.backgroundImage=
+`url(${image})`;
+
+document.querySelectorAll(".song-card").forEach(card=>{
+card.classList.remove("active");
+});
+
+element.classList.add("active");
+
+}
+
+let playing=false;
+
+document.getElementById("playBtn").addEventListener("click",()=>{
+
+playing=!playing;
+
+document.getElementById("playBtn").innerText=
+playing ? "❚❚" : "▶";
+
+});
+
+</script>
+
+</body>
+</html>
